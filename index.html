@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LunaNail — Press-On Nails Catalog</title>
+  <meta name="description" content="A complete press-on nails catalog website with real product images, wearing-effect images, filters, search and product quick view." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#home">
+          <span class="brand-mark">✦</span>
+          <span>
+            <strong>LunaNail</strong>
+            <small>PRESS-ON CATALOG</small>
+          </span>
+        </a>
+        <nav class="site-nav desktop-only">
+          <a href="#catalog">Shop All</a>
+          <a href="#collections">Collections</a>
+          <a href="#how-to">How to Apply</a>
+          <a href="#wholesale">Wholesale</a>
+        </nav>
+        <div class="header-actions">
+          <button class="ghost-btn mobile-only" id="openFilterTop">Filters</button>
+          <a class="primary-btn" href="#catalog">Shop Collection</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section" id="home">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Soft-luxury product catalog design</span>
+            <h1>Salon-quality press-on nails, ready in minutes.</h1>
+            <p>
+              A complete欧美风穿戴甲产品目录网页：带真实产品图、模特佩戴效果图、筛选、搜索、排序和快速预览，适合继续接 Shopify、询盘或购物车。
+            </p>
+            <div class="hero-cta-row">
+              <a class="primary-btn" href="#catalog">Browse Products</a>
+              <a class="secondary-btn" href="#how-to">View How It Works</a>
+            </div>
+            <div class="hero-metrics">
+              <div><strong>10 min</strong><span>Easy apply</span></div>
+              <div><strong>7 styles</strong><span>Product catalog</span></div>
+              <div><strong>2 images</strong><span>Per product</span></div>
+              <div><strong>DTC ready</strong><span>For online selling</span></div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="assets/images/hero-hand.png" alt="Pink manicure hero visual" />
+            <div class="floating-card card-one">
+              <span>Best Seller</span>
+              <strong>Pink Glaze</strong>
+            </div>
+            <div class="floating-card card-two">
+              <span>New Look</span>
+              <strong>Model Wearing Effect</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="collections-section" id="collections">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Collections</span>
+            <h2>Choose your nail mood</h2>
+            <p>Use category shortcuts to help visitors quickly find the style they want.</p>
+          </div>
+          <div class="collection-grid">
+            <a href="#catalog" class="collection-card" data-preset-style="Glazed">
+              <span>01</span>
+              <strong>Glazed Pink</strong>
+              <p>Soft glossy jelly finish</p>
+            </a>
+            <a href="#catalog" class="collection-card" data-preset-style="French">
+              <span>02</span>
+              <strong>French Tips</strong>
+              <p>Clean and classic</p>
+            </a>
+            <a href="#catalog" class="collection-card" data-preset-style="Cat Eye">
+              <span>03</span>
+              <strong>Cat Eye / Wine</strong>
+              <p>Party and date-night vibes</p>
+            </a>
+            <a href="#catalog" class="collection-card" data-preset-style="Glitter">
+              <span>04</span>
+              <strong>Silver Glitter</strong>
+              <p>Shiny glam statement</p>
+            </a>
+            <a href="#catalog" class="collection-card" data-preset-style="Pearl">
+              <span>05</span>
+              <strong>Pearl / Bridal</strong>
+              <p>Elegant iridescent look</p>
+            </a>
+            <a href="#catalog" class="collection-card" data-preset-style="Chrome">
+              <span>06</span>
+              <strong>Black Metallic</strong>
+              <p>Bold fashion editorial</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalog">
+        <div class="container">
+          <div class="section-heading catalog-heading">
+            <div>
+              <span class="eyebrow">Product Catalog</span>
+              <h2>Shop Press-On Nails</h2>
+              <p>Filter by shape, length, style, and color. Click “Quick View” to see the corresponding model wearing effect.</p>
+            </div>
+            <div class="toolbar">
+              <label class="search-wrap">
+                <span>⌕</span>
+                <input id="searchInput" type="search" placeholder="Search product, color, style..." />
+              </label>
+              <select id="sortSelect">
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Best Rated</option>
+              </select>
+              <button class="secondary-btn mobile-only" id="openFiltersBtn">Open Filters</button>
+            </div>
+          </div>
+
+          <div class="catalog-layout">
+            <aside class="filters-panel" id="filtersPanel">
+              <div class="filters-header">
+                <h3>Filters</h3>
+                <button class="text-btn" id="clearFiltersBtn">Clear all</button>
+              </div>
+
+              <div class="filter-group">
+                <h4>Shape</h4>
+                <div class="chip-group" id="shapeChips"></div>
+              </div>
+              <div class="filter-group">
+                <h4>Length</h4>
+                <div class="chip-group" id="lengthChips"></div>
+              </div>
+              <div class="filter-group">
+                <h4>Style</h4>
+                <div class="chip-group" id="styleChips"></div>
+              </div>
+              <div class="filter-group">
+                <h4>Color</h4>
+                <div class="chip-group" id="colorChips"></div>
+              </div>
+
+              <div class="filter-note">
+                <strong>Catalog Tip</strong>
+                <p>
+                  欧美用户更习惯按 <strong>shape / length / style / color</strong> 来找穿戴甲，所以筛选结构尽量保持清晰直接。
+                </p>
+              </div>
+            </aside>
+
+            <div class="catalog-main">
+              <div class="results-bar">
+                <p><strong id="resultsCount">0</strong> products found</p>
+                <div class="tag-row" id="activeTags"></div>
+              </div>
+              <div class="product-grid" id="productGrid"></div>
+              <div class="empty-state hidden" id="emptyState">
+                <h3>No products found</h3>
+                <p>Try clearing filters or searching another style.</p>
+                <button class="primary-btn" id="emptyClearBtn">Clear Filters</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="howto-section" id="how-to">
+        <div class="container howto-grid">
+          <div class="howto-copy">
+            <span class="eyebrow">How to apply</span>
+            <h2>A salon look in 3 simple steps</h2>
+            <p>Use this section to reduce hesitation and improve conversion for first-time buyers.</p>
+          </div>
+          <div class="step-grid">
+            <article class="step-card">
+              <span>01</span>
+              <h3>Prep</h3>
+              <p>Clean nails, push back cuticles, and gently buff the nail surface.</p>
+            </article>
+            <article class="step-card">
+              <span>02</span>
+              <h3>Apply</h3>
+              <p>Select the right size, apply glue or adhesive tabs, and align carefully.</p>
+            </article>
+            <article class="step-card">
+              <span>03</span>
+              <h3>Press</h3>
+              <p>Press firmly for 20–30 seconds. Avoid water for the first hour.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="wholesale-section" id="wholesale">
+        <div class="container wholesale-box">
+          <div>
+            <span class="eyebrow">Wholesale & Custom</span>
+            <h2>Need a private label catalog or custom collection?</h2>
+            <p>This block can later connect to an inquiry form, WhatsApp, email lead form, or downloadable line sheet.</p>
+          </div>
+          <div class="wholesale-actions">
+            <a class="primary-btn" href="mailto:sales@example.com">Request Catalog</a>
+            <a class="secondary-btn" href="mailto:sales@example.com">Custom Design</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="#home">
+            <span class="brand-mark">✦</span>
+            <span>
+              <strong>LunaNail</strong>
+              <small>PRESS-ON CATALOG</small>
+            </span>
+          </a>
+          <p class="footer-copy">Complete static website package with local assets. Ready for further development.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <a href="#catalog">All Products</a>
+          <a href="#collections">Collections</a>
+          <a href="#how-to">How to Apply</a>
+        </div>
+        <div>
+          <h4>Business</h4>
+          <a href="#wholesale">Wholesale</a>
+          <a href="mailto:sales@example.com">Contact</a>
+          <a href="mailto:sales@example.com">Private Label</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="overlay hidden" id="overlay"></div>
+
+  <div class="modal hidden" id="productModal" aria-hidden="true">
+    <button class="modal-close" id="closeModalBtn" aria-label="Close modal">×</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+
+  <div class="drawer hidden" id="filterDrawer">
+    <div class="drawer-head">
+      <h3>Filters</h3>
+      <button class="modal-close small-close" id="closeDrawerBtn">×</button>
+    </div>
+    <div class="drawer-content" id="drawerContent"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
